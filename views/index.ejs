@@ -1,0 +1,313 @@
+<%- include('partials/header') %>
+
+    <!-- Hero Section with Background Slider -->
+    <section x-data="{ 
+        images: <%= JSON.stringify(homeSettings.heroImages) %>, 
+        currentIndex: 0,
+        init() {
+            setInterval(() => {
+                this.currentIndex = (this.currentIndex + 1) % this.images.length;
+            }, 6000);
+        }
+    }" class="relative h-screen flex items-center justify-center overflow-hidden">
+
+        <!-- Background Slider -->
+        <div class="absolute inset-0 w-full h-full">
+            <template x-for="(image, index) in images" :key="index">
+                <div x-show="currentIndex === index" x-transition:enter="transition ease-out duration-1000"
+                    x-transition:enter-start="opacity-0 scale-105" x-transition:enter-end="opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-1000" x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0" class="absolute inset-0 w-full h-full">
+                    <img :src="image" alt="Andaman Paradise" class="absolute inset-0 w-full h-full object-cover" />
+                </div>
+            </template>
+
+            <!-- Overlays -->
+            <div class="absolute inset-0 bg-slate-900/60 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-light via-transparent to-brand-dark/20"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30 text-sm font-semibold tracking-wider uppercase mb-6 slide-down-anim">
+                <%= homeSettings.heroTagline %>
+            </span>
+            <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight drop-shadow-2xl">
+                <%= homeSettings.heroTitlePart1 %> <br>
+                    <%= homeSettings.heroTitlePart2 %><span style="color: rgb(20, 184, 166);">
+                            <%= homeSettings.heroTitlePart3 %>
+                        </span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-100 mb-10 max-w-2xl mx-auto font-light drop-shadow-md">
+                <%= homeSettings.heroSubtitle %>
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="/packages" class="btn-primary w-full sm:w-auto text-lg px-8 py-4 font-bold">Explore
+                    Packages</a>
+                <a href="/contact" class="btn-white w-full sm:w-auto text-lg px-8 py-4 font-bold">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Packages Section -->
+    <section class="py-20 bg-brand-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-4">Best selling packages</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Handpicked itineraries designed for those who seek
+                    the extraordinary.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <% packages.forEach((pkg, index)=> { %>
+                    <div data-aos="fade-up" data-aos-delay="<%= index * 100 %>"
+                        class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group flex flex-col h-full transform hover:-translate-y-2 border border-slate-100">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="<%= pkg.imageUrl || '/images/dom_pkg.png' %>" alt="<%= pkg.name %>" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div
+                                class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary-700 shadow-sm">
+                                <%= pkg.type==='premium' ? '👑 Premium' : '⭐ Best Seller' %>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-slate-900 leading-tight">
+                                    <%= pkg.name %>
+                                </h3>
+                            </div>
+
+                            <div class="flex items-center text-slate-600 mb-6 text-sm">
+                                <svg class="w-4 h-4 mr-2 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                <%= pkg.duration %>
+                            </div>
+
+                            <p class="text-slate-600 mb-4 line-clamp-2 leading-relaxed flex-grow">
+                                <%= pkg.description ? pkg.description.replace(/<[^>]*>?/gm, '').substring(0, 120) + '...' : 'Discover the islands of ' + pkg.destination.join(', ') + ' with expert local guidance and hand-picked stays.' %>
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <% if(pkg.tags && pkg.tags.length > 0) { %>
+                                <% pkg.tags.slice(0,3).forEach(tag => { %>
+                                    <span class="px-2 py-0.5 bg-primary-50 text-primary-700 font-medium text-xs rounded border border-primary-100"><%= tag %></span>
+                                <% }) %>
+                            <% } %>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-6 border-t border-slate-100 mt-auto">
+                            <div>
+                                <span class="text-xs text-slate-500 block uppercase font-semibold tracking-wider">Starts from</span>
+                                <span class="text-2xl font-bold text-primary-600">₹<%= pkg.price.toLocaleString('en-IN') %></span>
+                            </div>
+                            <a href="/package/<%= pkg.id %>"
+                                class="px-5 py-2.5 bg-slate-900 text-white rounded-lg hover:bg-primary-600 transition-colors font-medium text-sm">View
+                                Details</a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="/packages"
+                    class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition-colors">
+                    View all packages
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+            </div>
+    </section>
+
+    <!-- Latest Travel Guides -->
+    <section class="py-20 bg-slate-50 relative border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-4">Latest Travel Guides</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Insider tips and stories straight from the islands.
+                </p>
+            </div>
+
+            <% if (blogs && blogs.length> 0) { %>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <% blogs.forEach((blog, index)=> { %>
+                        <article data-aos="fade-up" data-aos-delay="<%= index * 100 %>"
+                            class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full border border-slate-100 group">
+                            <a href="/blog/<%= blog.slug %>" class="relative h-60 overflow-hidden block">
+                                <img src="<%= blog.imageUrl || '/images/hero_andaman.png' %>" alt="<%= blog.title %>"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            </a>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-center text-xs text-slate-500 mb-3 space-x-4">
+                                    <span class="flex items-center">
+                                        <svg class="w-4 h-4 mr-1 text-primary-500" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                            </path>
+                                        </svg>
+                                        <%= new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'short' ,
+                                            day: 'numeric' , year: 'numeric' }) %>
+                                    </span>
+                                </div>
+
+                                <a href="/blog/<%= blog.slug %>">
+                                    <h2
+                                        class="text-xl font-bold text-slate-900 mb-3 leading-tight hover:text-primary-600 transition-colors">
+                                        <%= blog.title %>
+                                    </h2>
+                                </a>
+
+                                <div class="text-slate-600 text-sm line-clamp-3 mb-6 flex-grow">
+                                    <%- blog.content ? blog.content.replace(/<[^>]*>?/gm, '').substring(0, 150) : ''
+                                        %>...
+                                </div>
+
+                                <div class="pt-4 border-t border-slate-100 mt-auto">
+                                    <a href="/blog/<%= blog.slug %>"
+                                        class="text-primary-600 hover:text-primary-700 font-semibold text-sm flex items-center transition-colors">
+                                        Read Article
+                                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        <% }) %>
+                </div>
+                <div class="text-center mt-12">
+                    <a href="/blogs"
+                        class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition-colors">
+                        View all guides
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <% } %>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <span class="text-primary-600 font-semibold uppercase tracking-wider text-sm mb-2 block">Why Solace
+                        Andaman</span>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6 leading-tight">Crafting
+                        Memories That Last a Lifetime</h2>
+                    <p class="text-slate-600 mb-8 text-lg leading-relaxed">
+                        We don't just book trips; we curate experiences. Based locally in Port Blair, our on-ground
+                        expertise ensures you get the absolute best of the islands without the tourist traps.
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600 mt-1">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-slate-900 mb-1">Local Expertise</h4>
+                                <p class="text-slate-600">We live here. Port Blair is home — we know the hidden beaches, the best ferry slots, and which resorts actually deliver.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600 mt-1">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-slate-900 mb-1">24/7 Concierge Support</h4>
+                                <p class="text-slate-600">From arrival to departure, our team is active round the clock
+                                    for you.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative" data-aos="fade-left">
+                    <div class="absolute inset-0 bg-primary-100 rounded-3xl transform translate-x-4 translate-y-4">
+                    </div>
+                    <img src="/images/prem_pkg.png" alt="Luxury Travel" loading="lazy"
+                        class="relative rounded-3xl shadow-2xl object-cover h-[600px] w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Confidence -->
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Book With Confidence</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg">We believe in total transparency. No gimmicks, no
+                    fabricated reviews, just genuine Andaman hospitality.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div
+                    class="bg-slate-800 rounded-2xl p-8 border border-slate-700 text-center hover:bg-slate-750 transition-all group">
+                    <div
+                        class="w-16 h-16 bg-primary-600/20 group-hover:bg-primary-600/30 rounded-full flex items-center justify-center mx-auto mb-6 text-primary-400 transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">100% Honest Pricing</h3>
+                    <p class="text-slate-400 text-sm">Transparent quotes with all ferry tickets, permits, and private
+                        transfers included. No hidden surcharges.</p>
+                </div>
+
+                <div
+                    class="bg-slate-800 rounded-2xl p-8 border border-slate-700 text-center hover:bg-slate-750 transition-all group">
+                    <div
+                        class="w-16 h-16 bg-primary-600/20 group-hover:bg-primary-600/30 rounded-full flex items-center justify-center mx-auto mb-6 text-primary-400 transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Secure Reservations</h3>
+                    <p class="text-slate-400 text-sm">Secure your dates with a modest token amount and pay the balance
+                        securely upon arrival.</p>
+                </div>
+
+                <div
+                    class="bg-slate-800 rounded-2xl p-8 border border-slate-700 text-center hover:bg-slate-750 transition-all group">
+                    <div
+                        class="w-16 h-16 bg-primary-600/20 group-hover:bg-primary-600/30 rounded-full flex items-center justify-center mx-auto mb-6 text-primary-400 transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Verified Operations</h3>
+                    <p class="text-slate-400 text-sm">We strictly partner with locally registered, verified hotels and
+                        cruisers passing our hospitality standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>

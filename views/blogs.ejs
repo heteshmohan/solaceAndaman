@@ -1,0 +1,187 @@
+<%- include('partials/header') %>
+
+    <!-- Hero Section: Editorial & Immersive -->
+    <section class="relative pt-48 pb-28 overflow-hidden bg-[#0F172A]">
+        <!-- Background Treatment -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0F172A]/80 to-[#0F172A]"></div>
+            <img src="https://images.unsplash.com/photo-1589197331516-4d845f3e218e?q=80&w=2070&auto=format&fit=crop"
+                class="w-full h-full object-cover opacity-40 scale-105" style="filter: contrast(1.1) brightness(0.8);"
+                alt="Andaman">
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+            <div
+                class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-10">
+                <span class="flex h-2 w-2 rounded-full bg-primary-500 animate-pulse"></span>
+                <span class="text-white/60 text-[10px] font-black uppercase tracking-[0.3em]">Volume 2024 •
+                    Editorial</span>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl font-display font-black text-white tracking-tighter leading-[0.9] mb-8">
+                The <span class="italic font-serif text-primary-400">Andaman</span> Journal
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
+                A curated collection of local secrets, luxury retreats, and authentic island narratives.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Feed -->
+    <main class="py-24 bg-[#F8FAFC] min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16">
+
+                <!-- Professional Sidebar -->
+                <aside class="lg:w-1/4">
+                    <div class="sticky top-32 space-y-12">
+                        <!-- Nav Section -->
+                        <div>
+                            <h3
+                                class="text-[11px] uppercase font-black text-slate-400 tracking-[0.2em] mb-8 border-b border-slate-200 pb-4">
+                                Categories</h3>
+                            <nav class="space-y-1">
+                                <a href="/blogs"
+                                    class="group flex items-center justify-between py-3 px-4 rounded-xl transition-all <%= activeCategory === 'All' ? 'bg-white shadow-sm text-primary-600 ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-900' %>">
+                                    <span class="text-sm font-bold tracking-tight">Everything</span>
+                                    <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                    </svg>
+                                </a>
+                                <% categories.forEach(cat=> { %>
+                                    <a href="/blogs?category=<%= cat %>"
+                                        class="group flex items-center justify-between py-3 px-4 rounded-xl transition-all <%= activeCategory === cat ? 'bg-white shadow-sm text-primary-600 ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-900' %>">
+                                        <span class="text-sm font-bold tracking-tight">
+                                            <%= cat %>
+                                        </span>
+                                        <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all"
+                                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                        </svg>
+                                    </a>
+                                    <% }) %>
+                            </nav>
+                        </div>
+
+                        <!-- Minimalist Newsletter -->
+                        <div class="p-8 bg-slate-900 rounded-[40px] text-white relative overflow-hidden" x-data="{ email: '', loading: false, message: '' }">
+                            <div class="relative z-10">
+                                <h4 class="text-xl font-bold mb-3 tracking-tight">The Brief</h4>
+                                <p class="text-slate-400 text-sm mb-6 font-light leading-relaxed">Insider updates delivered to your inbox monthly.</p>
+                                
+                                <div x-show="message" x-transition class="mb-4 p-3 rounded-xl bg-white/10 text-xs font-bold text-primary-400" x-text="message"></div>
+
+                                <div x-show="!message">
+                                    <input type="email" x-model="email" placeholder="Email address"
+                                        class="w-full px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-white text-sm mb-3 focus:outline-none focus:ring-1 focus:ring-primary-500 transition-all">
+                                    <button 
+                                        @click="
+                                            if(!email) return;
+                                            loading = true;
+                                            fetch('/newsletter', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({ email })
+                                            })
+                                            .then(res => res.json())
+                                            .then(data => {
+                                                message = data.message;
+                                                loading = false;
+                                            })
+                                            .catch(() => {
+                                                message = 'Something went wrong. Try again.';
+                                                loading = false;
+                                            })
+                                        "
+                                        :disabled="loading"
+                                        class="w-full py-3 bg-primary-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-primary-500 transition-all disabled:opacity-50">
+                                        <span x-show="!loading">Subscribe</span>
+                                        <span x-show="loading">Joining...</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary-500/10 rounded-full blur-2xl">
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Grid: Minimalist Cards -->
+                <div class="lg:w-3/4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
+                        <% blogs.forEach(blog=> { %>
+                            <article class="group flex flex-col h-full">
+                                <!-- Image Container -->
+                                <a href="/blog/<%= blog.slug %>"
+                                    class="relative aspect-[4/5] overflow-hidden rounded-[40px] mb-8 block bg-slate-200">
+                                    <img src="<%= blog.imageUrl || '/images/hero_andaman.png' %>"
+                                        alt="<%= blog.title %>"
+                                        class="w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out">
+                                    <div class="absolute top-6 left-6">
+                                        <span
+                                            class="px-4 py-2 rounded-2xl bg-white/90 backdrop-blur-md text-[10px] font-black text-slate-900 uppercase tracking-widest shadow-sm">
+                                            <%= blog.category %>
+                                        </span>
+                                    </div>
+                                </a>
+
+                                <!-- Text Content -->
+                                <div class="flex flex-col flex-grow px-2">
+                                    <div
+                                        class="flex items-center gap-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-5">
+                                        <span>
+                                            <%= blog.createdAt ? new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'N/A' %>
+                                        </span>
+                                        <span class="flex items-center">
+                                            By <span class="text-slate-900 font-bold ml-1">
+                                                <%= blog.author || 'Solace Andaman' %>
+                                            </span>
+                                        </span>
+                                    </div>
+
+                                    <a href="/blog/<%= blog.slug %>">
+                                        <h2
+                                            class="text-3xl font-display font-bold text-slate-900 mb-4 leading-[1.1] tracking-tighter group-hover:text-primary-600 transition-colors">
+                                            <%= blog.title %>
+                                        </h2>
+                                    </a>
+
+                                    <p class="text-slate-500 text-sm leading-relaxed line-clamp-2 mb-8 font-light">
+                                        <%- blog.content.replace(/<[^>]*>?/gm, '').substring(0, 140) %>...
+                                    </p>
+
+                                    <div
+                                        class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500 ring-1 ring-slate-200">
+                                                <%= (blog.author || 'S').charAt(0) %>
+                                            </div>
+                                            <span
+                                                class="text-[11px] font-black text-slate-900 uppercase tracking-wider">
+                                                <%= blog.author || 'Solace Andaman' %>
+                                            </span>
+                                        </div>
+                                        <a href="/blog/<%= blog.slug %>"
+                                            class="group/btn inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary-600">
+                                            Read More
+                                            <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform"
+                                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                            <% }) %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>

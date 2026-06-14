@@ -1,0 +1,206 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-brand-dark">
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-dark via-slate-800 to-indigo-900 opacity-95"></div>
+        <img src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-overlay opacity-20" alt="Port Blair Airport">
+    </div>
+    
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-sm font-semibold tracking-widest uppercase mb-6">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Veer Savarkar Intl. Airport (IXZ)
+        </span>
+        <h1 class="text-4xl md:text-6xl font-display font-extrabold text-white tracking-tight leading-tight mb-6">
+            Flight <span class="text-indigo-400">Schedules</span>
+        </h1>
+        <p class="text-xl text-slate-300 max-w-2xl mx-auto">Standard weekly arrival and departure timings for the 2024-25 winter season. Plan your transit with ease.</p>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-20 bg-slate-50" x-data="{ tab: 'arrivals' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Tab Selector -->
+        <div class="flex justify-center mb-12" data-aos="fade-up">
+            <div class="inline-flex p-1 bg-white rounded-2xl shadow-sm border border-slate-200">
+                <button 
+                    @click="tab = 'arrivals'" 
+                    :class="tab === 'arrivals' ? 'bg-primary-600 text-white' : 'text-slate-500 hover:text-slate-800'"
+                    class="px-8 py-3 rounded-xl font-bold transition-all duration-200 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    Arrivals
+                </button>
+                <button 
+                    @click="tab = 'departures'" 
+                    :class="tab === 'departures' ? 'bg-primary-600 text-white' : 'text-slate-500 hover:text-slate-800'"
+                    class="px-8 py-3 rounded-xl font-bold transition-all duration-200 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                    Departures
+                </button>
+            </div>
+        </div>
+
+        <!-- Arrivals Table -->
+        <div x-show="tab === 'arrivals'" x-cloak data-aos="fade-up">
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+                <div class="p-8 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-2xl font-display font-bold text-slate-900">Arriving Flights</h3>
+                        <p class="text-slate-500 text-sm">Scheduled arrivals to Port Blair (IXZ)</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-xs font-bold text-slate-400 uppercase tracking-widest bg-slate-50">
+                                <th class="px-8 py-4">Airline / Flight</th>
+                                <th class="px-8 py-4">Origin</th>
+                                <th class="px-8 py-4">Arrival Time</th>
+                                <th class="px-8 py-4">Frequency</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <% arrivals.forEach(f => { %>
+                                <tr class="hover:bg-slate-50/50 transition-colors">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="relative w-10 h-10 flex-shrink-0">
+                                                <img src="<%= f.logo %>" class="w-full h-full object-contain rounded-lg p-1 bg-white border border-slate-100" alt="<%= f.airline %>" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                                                <div class="hidden w-full h-full rounded-lg bg-primary-50 text-blue-600 border border-primary-100 flex items-center justify-center font-black text-sm uppercase">
+                                                    <%= f.airline[0] %>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-slate-900"><%= f.flightNo %></div>
+                                                <div class="text-xs text-slate-500"><%= f.airline %></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="font-bold text-slate-700"><%= f.from %></div>
+                                        <div class="text-xs text-slate-400 font-medium"><%= f.fromCode %></div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="text-xl font-bold text-primary-600"><%= f.arrTime %></div>
+                                        <div class="text-[10px] text-slate-400 uppercase font-black tracking-widest">LANDING</div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                            <%= f.frequency %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Departures Table -->
+        <div x-show="tab === 'departures'" x-cloak data-aos="fade-up">
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+                <div class="p-8 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-2xl font-display font-bold text-slate-900">Departing Flights</h3>
+                        <p class="text-slate-500 text-sm">Scheduled departures from Port Blair (IXZ)</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-xs font-bold text-slate-400 uppercase tracking-widest bg-slate-50">
+                                <th class="px-8 py-4">Airline / Flight</th>
+                                <th class="px-8 py-4">Destination</th>
+                                <th class="px-8 py-4">Departure Time</th>
+                                <th class="px-8 py-4">Frequency</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <% departures.forEach(f => { %>
+                                <tr class="hover:bg-slate-50/50 transition-colors">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="relative w-10 h-10 flex-shrink-0">
+                                                <img src="<%= f.logo %>" class="w-full h-full object-contain rounded-lg p-1 bg-white border border-slate-100" alt="<%= f.airline %>" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                                                <div class="hidden w-full h-full rounded-lg bg-primary-50 text-blue-600 border border-primary-100 flex items-center justify-center font-black text-sm uppercase">
+                                                    <%= f.airline[0] %>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-slate-900"><%= f.flightNo %></div>
+                                                <div class="text-xs text-slate-500"><%= f.airline %></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="font-bold text-slate-700"><%= f.to %></div>
+                                        <div class="text-xs text-slate-400 font-medium"><%= f.toCode %></div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="text-xl font-bold text-primary-600"><%= f.deptTime %></div>
+                                        <div class="text-[10px] text-slate-400 uppercase font-black tracking-widest">TAKEOFF</div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                            <%= f.frequency %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disclaimer & Info -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up">
+            <div class="bg-slate-900 p-8 rounded-3xl text-white relative overflow-hidden group">
+                <div class="absolute -right-8 -bottom-8 opacity-10 group-hover:scale-110 transition-transform duration-500">
+                    <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.97 4.19c-.32.17-.69.17-1 0l-7.97-4.19c-.32-.17-.53-.5-.53-.88V7.5c0-.38.21-.71.53-.88l7.97-4.19c.32-.17.69-.17 1 0l7.97 4.19c.32.17.53.5.53.88v9z"/></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Traveler Advice
+                </h4>
+                <p class="text-slate-400 leading-relaxed">
+                    Always arrive at your origin airport at least <strong>3 hours</strong> prior to your scheduled departure. Port Blair (IXZ) is a defense airport with strict security protocols. 
+                    <br><br>
+                    <strong>Note:</strong> Flight timings are subject to seasonal revisions and last-minute weather updates.
+                </p>
+                <div class="mt-8">
+                    <a href="/contact" class="inline-flex items-center gap-2 text-indigo-400 font-bold hover:text-white transition-colors">
+                        Need Airport Transfers? Contact Us
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="bg-indigo-50 p-8 rounded-3xl border border-indigo-100 flex items-center">
+                <div class="space-y-4">
+                    <h4 class="text-xl font-bold text-indigo-900">Official Schedule Updates</h4>
+                    <p class="text-indigo-700/70 leading-relaxed">
+                        The timings listed here are based on the <strong>DGCA Winter Schedule 2024-25</strong>. While standard, they may be adjusted by airlines during peak holidays or monsoon seasons.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <span class="flex items-center gap-2 text-xs font-bold text-indigo-600 bg-white px-3 py-1.5 rounded-full border border-indigo-200">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                            Verified via DGCA
+                        </span>
+                        <span class="flex items-center gap-2 text-xs font-bold text-indigo-600 bg-white px-3 py-1.5 rounded-full border border-indigo-200">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                            Refined Jan 2024
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<%- include('partials/testimonials') %>
+<%- include('partials/footer') %>

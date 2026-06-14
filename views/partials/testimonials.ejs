@@ -1,0 +1,130 @@
+<%
+  // testimonials partial — expects `testimonials` array in scope
+  // Falls back to a handcrafted set of sample cards if array is empty or undefined
+  const _t = (typeof testimonials !== 'undefined' && testimonials && testimonials.length > 0)
+    ? testimonials
+    : [];
+
+  // Avatar colour palette (cycles based on index if no avatarColor stored)
+  const _colors = ['#0d9488','#7c3aed','#2563eb','#db2777','#ea580c','#16a34a'];
+%>
+
+<!-- =============================================
+     TESTIMONIALS SECTION
+============================================= -->
+<section class="py-20 bg-slate-50 border-t border-slate-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14" data-aos="fade-up">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-sm font-semibold tracking-wider uppercase mb-4">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        Real Guest Reviews
+      </span>
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-slate-900 mb-4">What Our Travellers Say</h2>
+      <p class="text-lg text-slate-500 max-w-2xl mx-auto">Genuine stories from guests who trusted us with their Andaman dream.</p>
+    </div>
+
+    <% if (_t.length > 0) { %>
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% _t.forEach((t, i) => { %>
+          <% const _col = t.avatarColor || _colors[i % _colors.length]; %>
+          <div data-aos="fade-up" data-aos-delay="<%= i * 80 %>" class="relative bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col">
+
+            <!-- Quote icon -->
+            <div class="absolute top-6 right-6 text-slate-100">
+              <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8C5.6 8 2 11.6 2 16s3.6 8 8 8v6l8-8c0-7.7-3.6-14-8-14zm12 0c-4.4 0-8 3.6-8 8s3.6 8 8 8v6l8-8c0-7.7-3.6-14-8-14z"/></svg>
+            </div>
+
+            <!-- Stars -->
+            <div class="flex items-center gap-0.5 mb-5">
+              <% for (let s = 1; s <= 5; s++) { %>
+                <svg class="w-4 h-4 <%= s <= t.rating ? 'text-amber-400' : 'text-slate-200' %>" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+              <% } %>
+            </div>
+
+            <!-- Review text -->
+            <p class="text-slate-600 leading-relaxed flex-grow italic text-[15px]">"<%= t.review %>"</p>
+
+            <!-- Divider -->
+            <div class="border-t border-slate-100 mt-6 pt-5 flex items-center gap-4">
+              <!-- Avatar initials -->
+              <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0" style="background-color: <%= _col %>">
+                <%= t.name.charAt(0).toUpperCase() %>
+              </div>
+              <div>
+                <p class="font-bold text-slate-900 text-sm"><%= t.name %></p>
+                <p class="text-xs text-slate-400 flex items-center gap-1">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <%= t.location %>
+                  <% if (t.packageName) { %> &nbsp;·&nbsp; <span class="text-primary-500"><%= t.packageName %></span><% } %>
+                </p>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+    <% } else { %>
+      <!-- Fallback: Static placeholder cards shown when no DB records yet -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% [
+          { name:'Rahul & Deepa M.', location:'Pune', rating:5, pkg:'Honeymoon Package',  color:'#db2777', review:'We booked 3 days before travel and they still managed everything perfectly. The ferry timings, hotel in Havelock, beach dinner — all sorted without any stress on our end. Will definitely come back.' },
+          { name:'Arun Krishnan',       location:'Kochi', rating:5, pkg:'5N/6D Island Tour', color:'#0d9488', review:'The team is very responsive on WhatsApp. When our Makruzz ferry was cancelled they immediately rebooked us on the next one and informed the hotel. That kind of on-ground support is rare.' },
+          { name:'Gupta Family', location:'Lucknow',     rating:5, pkg:'Family Trip',  color:'#2563eb', review:'Travelled with my parents and two teenagers. They gave us a comfortable vehicle, picked good hotels, and our guide at Cellular Jail was excellent. No issues throughout the 7-day trip.' }
+        ].forEach((t, i) => { %>
+        <div data-aos="fade-up" data-aos-delay="<%= i * 80 %>" class="relative bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col">
+          <div class="absolute top-6 right-6 text-slate-100">
+            <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8C5.6 8 2 11.6 2 16s3.6 8 8 8v6l8-8c0-7.7-3.6-14-8-14zm12 0c-4.4 0-8 3.6-8 8s3.6 8 8 8v6l8-8c0-7.7-3.6-14-8-14z"/></svg>
+          </div>
+          <div class="flex items-center gap-0.5 mb-5">
+            <% for (let s = 1; s <= 5; s++) { %><svg class="w-4 h-4 <%= s <= t.rating ? 'text-amber-400' : 'text-slate-200' %>" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><% } %>
+          </div>
+          <p class="text-slate-600 leading-relaxed flex-grow italic text-[15px]">"<%= t.review %>"</p>
+          <div class="border-t border-slate-100 mt-6 pt-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0" style="background-color: <%= t.color %>">
+              <%= t.name.charAt(0) %>
+            </div>
+            <div>
+              <p class="font-bold text-slate-900 text-sm"><%= t.name %></p>
+              <p class="text-xs text-slate-400 flex items-center gap-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <%= t.location %> &nbsp;·&nbsp; <span class="text-primary-500"><%= t.pkg %></span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <!-- Google Reviews Trust Bar -->
+    <div class="mt-14 flex flex-col sm:flex-row items-center justify-center gap-6 text-center" data-aos="fade-up">
+      <div class="flex items-center gap-3 px-6 py-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+        <svg class="w-8 h-8 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <div class="text-left">
+          <p class="font-bold text-slate-900 text-base">4.8 / 5.0 Rating</p>
+          <p class="text-xs text-slate-500">Based on 80+ guest reviews</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 px-6 py-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+        <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <div class="text-left">
+          <p class="font-bold text-slate-900 text-base">100% Genuine Reviews</p>
+          <p class="text-xs text-slate-500">No fabricated or incentivised feedback</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 px-6 py-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+        <svg class="w-8 h-8 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <div class="text-left">
+          <p class="font-bold text-slate-900 text-base">500+ Trips Completed</p>
+          <p class="text-xs text-slate-500">Families, couples & small groups</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,375 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-brand-dark">
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-dark via-slate-800 to-teal-900 opacity-95"></div>
+        <img src="https://images.unsplash.com/photo-1544256718-3bcf237f3974?q=80&w=2071&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-overlay opacity-20" alt="Andaman Trip Planning">
+    </div>
+    
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-sm font-semibold tracking-widest uppercase mb-6">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            Interactive Utility
+        </span>
+        <h1 class="text-4xl md:text-6xl font-display font-extrabold text-white tracking-tight leading-tight mb-6">
+            Andaman Trip <span class="text-teal-400 border-b-4 border-teal-400">Calculator</span>
+        </h1>
+        <p class="text-xl text-slate-300 max-w-2xl mx-auto">Design your dream itinerary and instantly see projected costs. Customize your hotels, islands, and activities to fit your budget perfectly.</p>
+    </div>
+</section>
+
+<!-- Calculator App Section -->
+<section class="pb-24 -mt-16 relative z-10" x-data="tripCalculator()">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Left Panel: Configuration Form -->
+            <div class="w-full lg:w-2/3 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-8 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Customize Parameters
+                    </h2>
+                    <button @click="resetToDefaults()" class="text-sm font-semibold text-slate-500 hover:text-primary-600 transition-colors uppercase tracking-wider">Reset Defaults</button>
+                </div>
+                
+                <div class="p-8 space-y-12">
+                    
+                    <!-- Step 1: Who is Traveling? -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2 border-b border-slate-100 pb-2">
+                            <span class="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm">1</span>
+                            Travelers & Duration
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Adults (12+ yrs)</label>
+                                <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm">
+                                    <button @click="if(adults > 1) adults--" class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 font-bold transition-colors">-</button>
+                                    <input type="number" x-model.number="adults" class="flex-1 text-center font-bold text-slate-800 bg-transparent border-0 ring-0 p-0 focus:ring-0" min="1" max="25" readonly>
+                                    <button @click="if(adults < 25) adults++" class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 font-bold transition-colors">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Children (2-12 yrs)</label>
+                                <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm">
+                                    <button @click="if(children > 0) children--" class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 font-bold transition-colors">-</button>
+                                    <input type="number" x-model.number="children" class="flex-1 text-center font-bold text-slate-800 bg-transparent border-0 ring-0 p-0 focus:ring-0" min="0" max="15" readonly>
+                                    <button @click="if(children < 15) children++" class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 font-bold transition-colors">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Nights in Andaman</label>
+                                <div class="relative">
+                                    <select x-model.number="nights" class="w-full pl-4 pr-10 py-2.5 rounded-lg border border-slate-200 font-bold text-brand-dark bg-white shadow-sm focus:border-primary-500 outline-none appearance-none cursor-pointer">
+                                        <template x-for="n in 14">
+                                            <option :value="n" x-text="n + (n === 1 ? ' Night' : ' Nights')"></option>
+                                        </template>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" class="w-4 h-4"><path d="M19 9l-7 7-7-7"></path></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Islands -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2 border-b border-slate-100 pb-2">
+                            <span class="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm">2</span>
+                            Islands to Visit (Ferry Costs)
+                        </h3>
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Port Blair is mandatory -->
+                            <label class="relative flex flex-col p-4 cursor-not-allowed border-2 border-primary-500 bg-primary-50/50 rounded-xl shadow-sm opacity-80">
+                                <span class="font-bold text-primary-800 text-sm mb-1">Port Blair</span>
+                                <span class="text-xs text-primary-600 font-medium">Included (Arrival)</span>
+                                <input type="checkbox" checked disabled class="absolute top-4 right-4 w-4 h-4 text-primary-600 border-primary-300 rounded focus:ring-primary-500">
+                            </label>
+                            
+                            <label class="relative flex flex-col p-4 cursor-pointer border-2 rounded-xl shadow-sm transition-all" 
+                                   :class="dests.havelock ? 'border-primary-500 bg-primary-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+                                <span class="font-bold text-slate-800 text-sm mb-1">Havelock Island</span>
+                                <span class="text-xs text-slate-500 font-medium">+ Ferry Ticket</span>
+                                <input type="checkbox" x-model="dests.havelock" class="absolute top-4 right-4 w-4 h-4 text-primary-600 border-slate-300 rounded focus:ring-primary-500">
+                            </label>
+                            
+                            <label class="relative flex flex-col p-4 cursor-pointer border-2 rounded-xl shadow-sm transition-all" 
+                                   :class="dests.neil ? 'border-primary-500 bg-primary-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+                                <span class="font-bold text-slate-800 text-sm mb-1">Neil Island</span>
+                                <span class="text-xs text-slate-500 font-medium">+ Ferry Ticket</span>
+                                <input type="checkbox" x-model="dests.neil" class="absolute top-4 right-4 w-4 h-4 text-primary-600 border-slate-300 rounded focus:ring-primary-500">
+                            </label>
+
+                            <label class="relative flex flex-col p-4 cursor-pointer border-2 rounded-xl shadow-sm transition-all" 
+                                   :class="dests.diglipur ? 'border-primary-500 bg-primary-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+                                <span class="font-bold text-slate-800 text-sm mb-1">Diglipur (North)</span>
+                                <span class="text-xs text-slate-500 font-medium">+ Surface Trip</span>
+                                <input type="checkbox" x-model="dests.diglipur" class="absolute top-4 right-4 w-4 h-4 text-primary-600 border-slate-300 rounded focus:ring-primary-500">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Hotel Category -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2 border-b border-slate-100 pb-2">
+                            <span class="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm">3</span>
+                            Accommodation Quality (Per Room)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="relative flex p-4 cursor-pointer border-2 rounded-xl shadow-sm transition-all items-center gap-4" 
+                                   :class="hotelLvl === 'budget' ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+                                <input type="radio" value="budget" x-model="hotelLvl" class="w-5 h-5 text-emerald-600 border-slate-300 focus:ring-emerald-500">
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">Economy (2-3 Star)</div>
+                                    <div class="text-xs text-emerald-600 font-bold mt-0.5">Approx ₹2,500/night</div>
+                                    <div class="text-xs text-slate-500 mt-1">Clean, basic amenities, good for explorers.</div>
+                                </div>
+                            </label>
+
+                            <label class="relative flex p-4 cursor-pointer border-2 rounded-xl shadow-sm transition-all items-center gap-4" 
+                                   :class="hotelLvl === 'standard' ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+                                <input type="radio" value="standard" x-model="hotelLvl" class="w-5 h-5 text-blue-600 border-slate-300 focus:ring-blue-500">
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">Standard (3-4 Star)</div>
+                                    <div class="text-xs text-blue-600 font-bold mt-0.5">Approx ₹4,500/night</div>
+                                    <div class="text-xs text-slate-500 mt-1">Comfortable resorts, nice pools, great views.</div>
+                                </div>
+                            </label>
+
+                            <label class="relative flex p-4 cursor-pointer border-2 rounded-xl shadow-sm transition-all items-center gap-4" 
+                                   :class="hotelLvl === 'luxury' ? 'border-purple-500 bg-purple-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+                                <input type="radio" value="luxury" x-model="hotelLvl" class="w-5 h-5 text-purple-600 border-slate-300 focus:ring-purple-500">
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">Luxury (4-5 Star)</div>
+                                    <div class="text-xs text-purple-600 font-bold mt-0.5">Approx ₹9,000/night</div>
+                                    <div class="text-xs text-slate-500 mt-1">Premium beachfront properties & spas.</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Activities -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2 border-b border-slate-100 pb-2">
+                            <span class="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm">4</span>
+                            Top Activities & Add-ons
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <% config.activities.forEach(act => { %>
+                            <label class="flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors shadow-sm">
+                                <input type="checkbox" x-model="acts['<%= act.id %>']" class="w-5 h-5 text-primary-600 border-slate-300 rounded focus:ring-primary-500">
+                                <div>
+                                    <div class="font-bold text-slate-800 text-sm"><%= act.name %></div>
+                                    <div class="text-xs text-slate-500"><%= act.description %></div>
+                                </div>
+                            </label>
+                            <% }) %>
+                            <% if (config.activities.length === 0) { %>
+                                <p class="text-slate-500 text-sm py-4">No optional activities configured.</p>
+                            <% } %>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Panel: Sticky Output -->
+            <div class="w-full lg:w-1/3">
+                <div class="sticky top-28 bg-brand-dark rounded-2xl shadow-2xl border border-slate-700 overflow-hidden transform transition-all duration-300" data-aos="fade-left" data-aos-delay="200">
+                    <div class="p-6 bg-slate-800/50 border-b border-slate-700 text-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-teal-400 via-transparent to-transparent"></div>
+                        <h3 class="text-sm uppercase tracking-widest text-slate-400 font-black mb-2 relative z-10">Estimated Total Cost</h3>
+                        <div class="text-5xl font-display font-extrabold text-white tracking-tight relative z-10 flex items-center justify-center gap-1">
+                            <span class="text-3xl font-normal text-teal-400 opacity-80">₹</span>
+                            <span x-text="formatINR(grandTotal)"></span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-3 font-medium relative z-10">Includes GST & local taxes</p>
+                    </div>
+                    
+                    <div class="p-6 bg-slate-900">
+                        <h4 class="text-xs uppercase font-bold text-slate-500 tracking-wider mb-4 border-b border-slate-800 pb-2">Cost Breakdown</h4>
+                        
+                        <div class="space-y-4 text-sm font-medium">
+                            <div class="flex justify-between text-slate-300">
+                                <span>Hotel (<span x-text="reqRooms()"></span> Room(s) x <span x-text="nights"></span> Nt)</span>
+                                <span class="text-white">₹<span x-text="formatINR(costs.hotel)"></span></span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>Cab Transfers & Sightseeing</span>
+                                <span class="text-white">₹<span x-text="formatINR(costs.cabs)"></span></span>
+                            </div>
+                            <div class="flex justify-between text-slate-300" x-show="costs.ferry > 0">
+                                <span>Inter-Island Ferry Tickets</span>
+                                <span class="text-white">₹<span x-text="formatINR(costs.ferry)"></span></span>
+                            </div>
+                            <div class="flex justify-between text-slate-300" x-show="costs.activities > 0">
+                                <span>Activities & Add-ons</span>
+                                <span class="text-white">₹<span x-text="formatINR(costs.activities)"></span></span>
+                            </div>
+                            <div class="flex justify-between text-slate-300" x-show="costs.travelers > 0">
+                                <span>Taxes & Service Charge</span>
+                                <span class="text-white">₹<span x-text="formatINR(costs.taxes)"></span></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-700 border-dashed">
+                            <button @click="showModal = true" class="w-full bg-teal-500 hover:bg-teal-400 text-brand-dark font-bold py-4 rounded-xl shadow-lg shadow-teal-500/20 transition-all flex justify-center items-center gap-2 transform hover:-translate-y-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Request Exact Quote
+                            </button>
+                            <p class="text-xs text-center text-slate-500 mt-3">No credit card required. This is purely an estimate. Actual prices vary strictly by exact dates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lead Capture Modal Form -->
+    <div x-show="showModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="display: none;">
+        <div x-show="showModal" @click="showModal = false" x-transition.opacity class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm"></div>
+        <div x-show="showModal" x-transition.scale.origin.bottom class="relative bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+            <div class="bg-gradient-to-r from-primary-600 to-teal-500 px-6 py-5 text-white flex justify-between items-center">
+                <h3 class="text-xl font-bold font-display">Lock in this Budget</h3>
+                <button @click="showModal = false" class="text-white/70 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6">
+                <p class="text-slate-600 text-sm mb-5">Share your details and our travel experts will custom-build an exact itinerary matching your estimated budget of <strong class="text-slate-900 font-bold">₹<span x-text="formatINR(grandTotal)"></span></strong>.</p>
+                <form action="/trip-calculator" method="POST" class="space-y-4">
+                    <!-- Hidden fields to pass calculator state -->
+                    <input type="hidden" name="estimatedBudget" :value="grandTotal">
+                    <input type="hidden" name="travelersTotal" :value="adults + children">
+                    <input type="hidden" name="nights" :value="nights">
+                    <input type="hidden" name="hotelClass" :value="hotelLvl">
+
+                    <div>
+                        <input type="text" name="name" required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-sm transition-all">
+                    </div>
+                    <div>
+                        <input type="email" name="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-sm transition-all">
+                    </div>
+                    <div>
+                        <input type="tel" name="phone" required placeholder="Phone Number (WhatsApp preferred)" class="w-full px-4 py-3 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-sm transition-all">
+                    </div>
+                    <button type="submit" class="w-full btn-primary py-3.5 text-base shadow-md">Send My Quote Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Alpine Logic Script -->
+<script>
+// Safely inject backend config into JS
+const backendConfig = <%- JSON.stringify(config) %>;
+
+function tripCalculator() {
+    return {
+        // State
+        adults: 2,
+        children: 0,
+        nights: 4,
+        dests: { havelock: true, neil: false, diglipur: false },
+        hotelLvl: 'standard', // budget, standard, luxury
+        
+        // Dynamically track checkbox state for activities
+        acts: {}, 
+        
+        showModal: false,
+
+        // Mapped Configuration
+        rates: {
+            hotel: backendConfig.hotelRates || { budget: 2500, standard: 4500, luxury: 9000 },
+            ferry: backendConfig.ferryRates || { havelock: 1600, neil: 1500, diglipur: 8000 },
+            cabDay: backendConfig.cabPerDay || 2000, 
+            taxRate: (backendConfig.taxPercentage || 12) / 100
+        },
+        
+        activityConfig: backendConfig.activities || [],
+
+        init() {
+            // Setup default true/false states for checkboxes
+            this.activityConfig.forEach(act => {
+                this.acts[act.id] = false; // Initialize to false
+            });
+        },
+
+        // Computed logic
+        reqRooms() {
+            // Assume max 3 pax(adult+child) per room for simplicity
+            const totalPax = this.adults + this.children;
+            return Math.ceil(totalPax / 3) || 1;
+        },
+        
+        get costs() {
+            const totalPax = this.adults + this.children;
+            if (totalPax === 0) return { hotel:0, cabs:0, ferry:0, activities:0, taxes:0, travelers:0 };
+
+            // 1. Hotel Cost
+            const hotelCostPerNight = this.rates.hotel[this.hotelLvl] * this.reqRooms();
+            const hotelTotal = hotelCostPerNight * this.nights;
+
+            // 2. Cab Transfers
+            const cabDays = this.nights + 1; 
+            const requiredCabs = Math.ceil(totalPax / 4); // Innova/Ertiga holds ~4
+            const cabTotal = this.rates.cabDay * cabDays * requiredCabs;
+
+            // 3. Ferries/Transport
+            let ferryTotal = 0;
+            if (this.dests.havelock) ferryTotal += (this.rates.ferry.havelock * 2 * totalPax); // RT
+            if (this.dests.neil) ferryTotal += (this.rates.ferry.neil * 2 * totalPax); // RT approx
+            if (this.dests.diglipur) ferryTotal += (this.rates.ferry.diglipur * requiredCabs); // Surface transport RT
+
+            // 4. Dynamic Activities
+            let actsTotal = 0;
+            this.activityConfig.forEach(act => {
+                if (this.acts[act.id]) {
+                    actsTotal += act.isFlatRate ? act.price : (act.price * totalPax);
+                }
+            });
+
+            // 5. Margin + Taxes
+            const baseTotal = hotelTotal + cabTotal + ferryTotal + actsTotal;
+            const taxes = Math.round(baseTotal * this.rates.taxRate);
+
+            return {
+                hotel: hotelTotal,
+                cabs: cabTotal,
+                ferry: ferryTotal,
+                activities: actsTotal,
+                taxes: taxes,
+                travelers: totalPax
+            };
+        },
+
+        get grandTotal() {
+            const c = this.costs;
+            return c.hotel + c.cabs + c.ferry + c.activities + c.taxes;
+        },
+
+        formatINR(amount) {
+            return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(amount);
+        },
+
+        resetToDefaults() {
+            this.adults = 2;
+            this.children = 0;
+            this.nights = 4;
+            this.dests = { havelock: true, neil: false, diglipur: false };
+            this.hotelLvl = 'standard';
+            // Reset dynamic activities
+            for(let key in this.acts) {
+                this.acts[key] = false;
+            }
+        }
+    }
+}
+</script>
+
+<%- include('partials/footer') %>

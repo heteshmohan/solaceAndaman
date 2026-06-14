@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-V3HG279V46"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-V3HG279V46');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <title>
+        <%= typeof seoTitle !=='undefined' ? seoTitle : (typeof title !=='undefined' ? title + ' | Solace Andaman'
+            : 'Solace Andaman | Premium Andaman Tour Packages' ) %>
+    </title>
+
+    <meta name="description"
+        content="<%= typeof seoDescription !== 'undefined' ? seoDescription : 'Escape to Paradise with Solace Andaman. Premium tour packages for Andaman & Nicobar islands, honeymoons, and family vacations.' %>">
+    <meta name="keywords"
+        content="<%= typeof seoKeywords !== 'undefined' ? seoKeywords : 'Andaman Tour Packages, Andaman Holidays, Port Blair Travel, Havelock Island packages, Andaman Honeymoon' %>">
+    <link rel="canonical"
+        href="<%= typeof currentUrl !== 'undefined' ? currentUrl : 'https://www.solaceandaman.com' %>">
+
+    <meta property="og:title"
+        content="<%= typeof seoTitle !== 'undefined' ? seoTitle : (typeof title !== 'undefined' ? title + ' | Solace Andaman' : 'Solace Andaman') %>">
+    <meta property="og:description"
+        content="<%= typeof seoDescription !== 'undefined' ? seoDescription : 'Premium tour packages for Andaman & Nicobar islands.' %>">
+    <meta property="og:image"
+        content="<%= typeof ogImage !== 'undefined' ? ogImage : 'https://www.solaceandaman.com/images/hero_andaman.png' %>">
+    <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>">
+    <meta property="og:url"
+        content="<%= typeof currentUrl !== 'undefined' ? currentUrl : 'https://www.solaceandaman.com' %>">
+
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+
+    <% if (typeof currentUrl !== 'undefined' && currentUrl === 'https://solaceandaman.com/') { %>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TravelAgency",
+                "@id": "https://solaceandaman.com/#organization",
+                "name": "Solace Andaman",
+                "url": "https://solaceandaman.com",
+                "logo": "https://solaceandaman.com/images/logo.png",
+                "description": "Solace Andaman is a premium local travel agency offering curated tour packages, honeymoon retreats, and adventure experiences across the Andaman and Nicobar Islands.",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Dairy Farm, Near Primary Health Centre, Sri Vijaya Puram",
+                    "addressLocality": "Port Blair",
+                    "addressRegion": "Andaman and Nicobar Islands",
+                    "postalCode": "744105",
+                    "addressCountry": "IN"
+                },
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+91-86675-52304",
+                    "contactType": "customer service",
+                    "availableLanguage": ["English", "Hindi"]
+                },
+                "email": "me@solaceandaman.com",
+                "sameAs": []
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://solaceandaman.com/#website",
+                "url": "https://solaceandaman.com",
+                "name": "Solace Andaman",
+                "publisher": { "@id": "https://solaceandaman.com/#organization" },
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": "https://solaceandaman.com/packages?q={search_term_string}",
+                    "query-input": "required name=search_term_string"
+                }
+            }
+        ]
+    }
+    </script>
+    <% } %>
+</head>
+
+<body class="font-sans bg-brand-light text-brand-dark antialiased flex flex-col min-h-screen">
+
+    <header x-data="{ open: false, atTop: true }" @scroll.window="atTop = (window.pageYOffset > 50) ? false : true"
+        @keydown.escape="open = false" :class="{'bg-transparent': atTop, 'glass shadow-sm dark:glass-dark': !atTop}"
+        class="fixed w-full z-50 transition-all duration-300">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center py-2">
+                    <a href="/"
+                        class="flex items-center group focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-sm transition-transform duration-300 hover:scale-105">
+                        <div class="flex flex-col items-start leading-tight">
+                            <span :class="atTop ? 'text-white' : 'text-slate-900'" class="text-xl md:text-2xl font-display font-black tracking-[0.15em] uppercase transition-colors duration-300">
+                                Solace<span class="text-primary-500 ml-0.5">Andaman</span>
+                            </span>
+                            <span :class="atTop ? 'text-white/70' : 'text-slate-500'" class="text-[8px] md:text-[9px] uppercase tracking-[0.35em] font-bold transition-colors duration-300 mt-0.5">
+                                Premium Travel & Retreats
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <nav class="hidden md:flex space-x-6" aria-label="Main Navigation">
+                    <a href="/"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Home</a>
+                    <a href="/packages"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Packages</a>
+                    <a href="/add-ons"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Experiences</a>
+                    <a href="/trip-calculator"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Calculator</a>
+                    <a href="/ferries"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Ferries</a>
+                    <a href="/flights"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Flights</a>
+                    <a href="/blogs"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Blog</a>
+                    <a href="/contact"
+                        :class="atTop ? 'text-white hover:text-white/80' : 'text-slate-700 hover:text-primary-600'"
+                        class="font-medium transition-colors text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-sm px-1">Contact</a>
+                </nav>
+
+                <div class="flex items-center md:hidden">
+                    <button @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu"
+                        aria-label="Toggle mobile menu" :class="atTop ? 'text-white' : 'text-slate-700'"
+                        class="p-2 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-md transition-colors">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                            <path x-show="open" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" x-show="open" x-cloak @click.away="open = false"
+            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+            class="md:hidden glass absolute w-full border-t border-gray-100/20">
+
+            <nav class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg bg-white/95 backdrop-blur-md"
+                aria-label="Mobile Navigation">
+                <a href="/"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Home</a>
+                <a href="/packages"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Packages</a>
+                <a href="/add-ons"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Experiences</a>
+                <a href="/trip-calculator"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Trip
+                    Calculator</a>
+                <a href="/ferries"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Ferry
+                    Schedules</a>
+                <a href="/flights"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Flight
+                    Status</a>
+                <a href="/blogs"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Blog</a>
+                <a href="/contact"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-800 hover:text-primary-600 hover:bg-slate-50 transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-grow">

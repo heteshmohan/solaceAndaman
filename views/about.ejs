@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<!-- Hero Banner -->
+<section class="relative h-[60vh] flex items-center justify-center pt-20">
+    <div class="absolute inset-0 w-full h-full">
+        <img src="/images/dom_pkg.png" alt="About Solace Andaman" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-slate-900/60"></div>
+    </div>
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-600 text-white text-sm font-semibold tracking-wider uppercase mb-4">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Our Story
+        </span>
+        <h1 class="text-4xl md:text-6xl font-display font-bold text-white mb-6 drop-shadow-md">About Solace Andaman</h1>
+        <p class="text-xl text-slate-200 drop-shadow-sm">More than just a travel agency, we are your local companions.</p>
+    </div>
+</section>
+
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                <p>
+                    <strong class="text-slate-900">Solace Andaman</strong> is a Port Blair-based travel company run by a small, passionate local team. We started because we kept seeing visitors miss out — rushed hotel-to-hotel on generic group tours, never actually connecting with the islands.
+                </p>
+                <p>
+                    We work differently. Every itinerary is built from scratch around your travel dates, group size, and budget. We handle ferry bookings, permits, hotel check-ins, and activity coordination ourselves — not through a chain of subcontractors.
+                </p>
+                <p>
+                    Being locally based means we answer your calls when something changes last-minute, whether that's a ferry cancellation or a weather update. That's the part the big agencies can't offer.
+                </p>
+            </div>
+            <div class="relative">
+                <img src="/images/hero_andaman.png" alt="About Us" class="rounded-2xl shadow-2xl object-cover h-[500px] w-full">
+                <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-2xl shadow-xl w-64">
+                    <div class="text-4xl font-bold text-primary-600 mb-2 font-display">500+</div>
+                    <div class="text-slate-600 font-medium">Families & couples who trusted us with their Andaman trip.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/testimonials') %>
+
+<%- include('partials/footer') %>

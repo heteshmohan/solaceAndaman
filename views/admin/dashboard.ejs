@@ -1,0 +1,506 @@
+<%- include('partials/header') %>
+
+<div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <%- include('partials/sidebar') %>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-8">
+        <% if (error) { %>
+            <div class="mb-6 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded relative" role="alert">
+                <strong class="font-bold">Notice: </strong>
+                <span class="block sm:inline"><%= error %></span>
+            </div>
+        <% } %>
+
+        <!-- Analytics Dashboard -->
+        <h2 class="text-2xl font-bold text-slate-900 mb-6" id="dashboard">Dashboard Overview</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <!-- Revenue Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex items-center">
+                <div class="p-4 rounded-full bg-emerald-100 text-emerald-600 mr-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Revenue (This Month)</h3>
+                    <p class="text-3xl font-bold text-slate-900">₹<%= (stats.monthlyRevenue || 0).toLocaleString('en-IN') %></p>
+                </div>
+            </div>
+
+            <!-- Bookings Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex items-center">
+                <div class="p-4 rounded-full bg-blue-100 text-blue-600 mr-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Bookings (This Month)</h3>
+                    <p class="text-3xl font-bold text-slate-900"><%= stats.monthlyBookingsCount || 0 %></p>
+                </div>
+            </div>
+
+            <!-- Enquiries Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex items-center">
+                <div class="p-4 rounded-full bg-amber-100 text-amber-600 mr-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Enquiries (This Month)</h3>
+                    <p class="text-3xl font-bold text-slate-900"><%= stats.monthlyEnquiriesCount || 0 %></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-12">
+            <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center">
+                <svg class="w-5 h-5 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                Most Viewed Packages
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <% stats.topPackages && stats.topPackages.forEach(pkg => { %>
+                    <a href="/package/<%= pkg.id %>" target="_blank" class="block border border-slate-100 rounded-lg p-4 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 transition-all">
+                        <div class="text-sm font-bold text-slate-900 truncate mb-1" title="<%= pkg.name %>"><%= pkg.name %></div>
+                        <div class="flex items-center text-primary-600 font-semibold">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            <%= pkg.views || 0 %> views
+                        </div>
+                    </a>
+                <% }) %>
+                <% if (!stats.topPackages || stats.topPackages.length === 0) { %>
+                    <div class="text-sm text-slate-500 italic col-span-full">No package data available yet.</div>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mb-8" id="packages">
+            <h1 class="text-3xl font-bold text-slate-900">Manage Packages</h1>
+            <a href="/admin/package/add" class="btn-primary">Add New Package</a>
+        </div>
+
+        <!-- Packages Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Package Details</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Type</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Duration</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Price</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    <% if (packages.length === 0) { %>
+                        <tr>
+                            <td colspan="5" class="px-6 py-10 text-center text-slate-500">No packages found. Create one now.</td>
+                        </tr>
+                    <% } %>
+                    <% packages.forEach(pkg => { %>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10">
+                                        <img class="h-10 w-10 rounded object-cover" src="<%= pkg.imageUrl %>" alt="">
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-sm font-bold text-slate-900"><%= pkg.name %></div>
+                                        <div class="text-sm text-slate-500"><%= pkg.destination.join(', ') %></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%= pkg.type === 'premium' ? 'bg-purple-100 text-purple-800' : 'bg-green-100 text-green-800' %>">
+                                    <%= pkg.type %>
+                                </span>
+                                <% if(pkg.featured) { %>
+                                    <span class="ml-2 px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Featured</span>
+                                <% } %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                <%= pkg.duration %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">
+                                ₹<%= pkg.price.toLocaleString('en-IN') %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium flex items-center justify-end">
+                                <a href="/package/<%= pkg.id %>" target="_blank" class="text-primary-600 hover:text-primary-900 mx-2 font-bold">View</a>
+                                <a href="/admin/package/edit/<%= pkg.id %>" class="text-emerald-600 hover:text-emerald-900 mx-2 font-bold">Edit</a>
+                                <form action="/admin/package/delete/<%= pkg.id %>" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to permanently delete this package?');">
+                                    <button type="submit" class="text-rose-600 hover:text-rose-900 ml-2 mr-0 font-bold focus:outline-none">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Blogs Section -->
+        <div class="flex justify-between items-center mb-8 mt-16" id="blogs">
+            <h2 class="text-3xl font-bold text-slate-900">Manage Blogs</h2>
+            <a href="/admin/blog/add" class="btn-primary">Add New Blog</a>
+        </div>
+
+        <!-- Blogs Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-12">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Blog Title & Slug</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Author</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    <% if (!blogs || blogs.length === 0) { %>
+                        <tr>
+                            <td colspan="4" class="px-6 py-10 text-center text-slate-500">No blogs found. Start writing.</td>
+                        </tr>
+                    <% } %>
+                    <% blogs && blogs.forEach(blog => { %>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10">
+                                        <img class="h-10 w-10 rounded object-cover" src="<%= blog.imageUrl %>" onerror="this.src='/images/dom_pkg.png'" alt="">
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-sm font-bold text-slate-900"><%= blog.title %></div>
+                                        <div class="text-sm text-slate-500">/<%= blog.slug %></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                <%= blog.author %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <% if(blog.featured) { %>
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Featured</span>
+                                <% } else { %>
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-slate-100 text-slate-800">Published</span>
+                                <% } %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium flex items-center justify-end">
+                                <a href="/blog/<%= blog.slug %>" target="_blank" class="text-primary-600 hover:text-primary-900 mx-2 font-bold">View</a>
+                                <a href="/admin/blog/edit/<%= blog.id %>" class="text-emerald-600 hover:text-emerald-900 mx-2 font-bold">Edit</a>
+                                <form action="/admin/blog/delete/<%= blog.id %>" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to permanently delete this blog?');">
+                                    <button type="submit" class="text-rose-600 hover:text-rose-900 ml-2 mr-0 font-bold focus:outline-none">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <!-- Bookings Section -->
+        <div class="flex justify-between items-center mb-8 mt-16" id="bookings">
+            <h2 class="text-3xl font-bold text-slate-900">Manage Bookings</h2>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-12">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Date Created</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Customer Info</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Booking Details</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Total Price</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    <% if (!bookings || bookings.length === 0) { %>
+                        <tr>
+                            <td colspan="6" class="px-6 py-10 text-center text-slate-500">No bookings yet.</td>
+                        </tr>
+                    <% } %>
+                    <% bookings && bookings.forEach(booking => { %>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                <%= new Date(booking.createdAt).toLocaleDateString() %><br>
+                                <span class="text-xs text-slate-400"><%= new Date(booking.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) %></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-slate-900"><%= booking.customerName %></div>
+                                <div class="text-sm text-slate-500"><a href="mailto:<%= booking.email %>" class="text-primary-600 hover:text-primary-800"><%= booking.email %></a></div>
+                                <div class="text-sm text-slate-500"><a href="tel:<%= booking.phone %>" class="text-primary-600 hover:text-primary-800"><%= booking.phone %></a></div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-slate-900"><%= booking.packageName %></div>
+                                <div class="text-sm text-slate-500">Travel Date: <%= new Date(booking.travelDate).toLocaleDateString() %></div>
+                                <div class="text-sm text-slate-500"><%= booking.travelers %> Traveler(s)</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-900">
+                                ₹<%= booking.totalPrice.toLocaleString('en-IN') %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    <%= booking.status === 'Confirmed' ? 'bg-green-100 text-green-800' : 
+                                       booking.status === 'Cancelled' ? 'bg-red-100 text-red-800' : 
+                                       'bg-yellow-100 text-yellow-800' %>">
+                                    <%= booking.status %>
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <form action="/admin/booking/<%= booking.id %>/status" method="POST" class="inline-block">
+                                    <select name="status" onchange="this.form.submit()" class="text-sm border-slate-300 rounded-md shadow-sm focus:border-primary-300 focus:ring focus:ring-primary-200 focus:ring-opacity-50">
+                                        <option value="Pending" <%= booking.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                                        <option value="Confirmed" <%= booking.status === 'Confirmed' ? 'selected' : '' %>>Confirm</option>
+                                        <option value="Cancelled" <%= booking.status === 'Cancelled' ? 'selected' : '' %>>Cancel</option>
+                                    </select>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Enquiries Section -->
+        <div class="flex justify-between items-center mb-8 mt-16" id="enquiries">
+            <h2 class="text-3xl font-bold text-slate-900">Recent Enquiries</h2>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-12">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Contact Info</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Message</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    <% if (!enquiries || enquiries.length === 0) { %>
+                        <tr>
+                            <td colspan="3" class="px-6 py-10 text-center text-slate-500">No recent enquiries.</td>
+                        </tr>
+                    <% } %>
+                    <% enquiries && enquiries.forEach(enq => { %>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                <%= new Date(enq.createdAt).toLocaleDateString() %><br>
+                                <span class="text-xs text-slate-400"><%= new Date(enq.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) %></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-slate-900"><%= enq.name %></div>
+                                <div class="text-sm text-slate-500"><a href="mailto:<%= enq.email %>" class="text-primary-600 hover:text-primary-800"><%= enq.email %></a></div>
+                                <div class="text-sm text-slate-500"><a href="tel:<%= enq.phone %>" class="text-primary-600 hover:text-primary-800"><%= enq.phone %></a></div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-slate-700">
+                                <div class="max-w-md break-words bg-slate-50 p-3 rounded-lg border border-slate-100 italic">
+                                    "<%= enq.message %>"
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ==============================
+             TESTIMONIALS SECTION
+        ============================== -->
+        <div class="flex justify-between items-center mb-8 mt-16" id="testimonials">
+            <h2 class="text-3xl font-bold text-slate-900">Manage Testimonials</h2>
+        </div>
+
+        <!-- Add Testimonial Form -->
+        <div x-data="{ open: false }" class="mb-8">
+            <button @click="open = !open" class="btn-primary flex items-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                <span x-text="open ? 'Hide Form' : 'Add New Testimonial'"></span>
+            </button>
+
+            <div x-show="open" x-transition style="display:none;" class="mt-6 bg-white rounded-xl border border-slate-200 shadow-sm p-8">
+                <h3 class="text-lg font-bold text-slate-900 mb-6">New Testimonial</h3>
+                <form action="/admin/testimonial/add" method="POST">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Guest Name <span class="text-rose-500">*</span></label>
+                            <input type="text" name="name" required placeholder="e.g. Priya Sharma" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Location</label>
+                            <input type="text" name="location" placeholder="e.g. Mumbai" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Package Name</label>
+                            <input type="text" name="packageName" placeholder="e.g. Honeymoon Bliss" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Star Rating <span class="text-rose-500">*</span></label>
+                            <select name="rating" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary-500">
+                                <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+                                <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                                <option value="3">⭐⭐⭐ (3 Stars)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Avatar Colour</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" name="avatarColor" value="#0d9488" class="h-10 w-14 rounded border border-slate-300 cursor-pointer">
+                                <span class="text-xs text-slate-500">Pick a background colour for the initials avatar</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 pt-6">
+                            <input type="checkbox" name="featured" id="featuredCheck" class="w-4 h-4 text-primary-600">
+                            <label for="featuredCheck" class="text-sm font-medium text-slate-700">Mark as Featured (show first)</label>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Review Text <span class="text-rose-500">*</span></label>
+                        <textarea name="review" required rows="4" placeholder="Guest's honest review..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Save Testimonial</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Testimonials Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-12">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Guest</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Review</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Rating</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    <% if (!testimonials || testimonials.length === 0) { %>
+                        <tr><td colspan="5" class="px-6 py-10 text-center text-slate-500">No testimonials yet — add one above.</td></tr>
+                    <% } %>
+                    <% testimonials && testimonials.forEach(t => { %>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style="background-color: <%= t.avatarColor || '#0d9488' %>">
+                                        <%= t.name.charAt(0).toUpperCase() %>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-900"><%= t.name %> <% if(t.featured) { %><span class="ml-1 px-1.5 py-0.5 text-xs bg-amber-100 text-amber-700 rounded font-semibold">Featured</span><% } %></div>
+                                        <div class="text-xs text-slate-400"><%= t.location %> <% if(t.packageName) { %>&bull; <%= t.packageName %><% } %></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 max-w-xs">
+                                <p class="text-sm text-slate-600 line-clamp-2 italic">"<%= t.review %>"</p>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex gap-0.5">
+                                    <% for (let s = 1; s <= 5; s++) { %>
+                                        <svg class="w-4 h-4 <%= s <= t.rating ? 'text-amber-400' : 'text-slate-200' %>" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <% } %>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full <%= t.isPublished ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500' %>">
+                                    <%= t.isPublished ? 'Published' : 'Hidden' %>
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-3">
+                                <form action="/admin/testimonial/<%= t.id %>/toggle" method="POST" class="inline-block">
+                                    <button type="submit" class="<%= t.isPublished ? 'text-amber-600 hover:text-amber-900' : 'text-emerald-600 hover:text-emerald-900' %> font-bold">
+                                        <%= t.isPublished ? 'Hide' : 'Show' %>
+                                    </button>
+                                </form>
+                                <form action="/admin/testimonial/<%= t.id %>/delete" method="POST" class="inline-block" onsubmit="return confirm('Delete this testimonial?');">
+                                    <button type="submit" class="text-rose-600 hover:text-rose-900 font-bold">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Manage Admins Section -->
+        <div class="flex justify-between items-center mb-8 mt-16" id="admins">
+            <h2 class="text-3xl font-bold text-slate-900">Manage Administrators</h2>
+            
+            <div x-data="{ open: false }">
+                <button @click="open = true" class="btn-primary py-2 px-4 flex items-center text-sm shadow-sm hover:shadow-md">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                    New Admin
+                </button>
+                
+                <!-- Add Admin Modal -->
+                <div x-show="open" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+                    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                        <div x-show="open" @click="open = false" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+                        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                        <div x-show="open" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                                <div class="sm:flex sm:items-start">
+                                    <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
+                                        <h3 class="text-xl leading-6 font-bold text-slate-900 mb-4" id="modal-title">Add New Administrator</h3>
+                                        <form action="/admin/users/add" method="POST" class="space-y-4">
+                                            <div>
+                                                <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+                                                <input type="text" name="username" required class="w-full px-4 py-2 border rounded-lg focus:border-primary-500 focus:ring-primary-500">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                                                <input type="password" name="password" required class="w-full px-4 py-2 border rounded-lg focus:border-primary-500 focus:ring-primary-500">
+                                            </div>
+                                            <div class="mt-5 sm:mt-6 sm:flex sm:flex-row-reverse border-t border-slate-100 pt-4">
+                                                <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-primary-600 text-base font-medium text-white hover:bg-primary-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">Create Admin</button>
+                                                <button type="button" @click="open = false" class="mt-3 w-full inline-flex justify-center rounded-md border border-slate-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-slate-700 hover:bg-slate-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-12">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Username</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Created At</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-slate-200">
+                    <% admins && admins.forEach(admin => { %>
+                        <tr x-data="{ editMode: false }">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div x-show="!editMode" class="text-sm font-bold text-slate-900"><%= admin.username %></div>
+                                
+                                <!-- Edit Form -->
+                                <form x-show="editMode" action="/admin/users/<%= admin.id %>/edit" method="POST" class="flex gap-2" style="display: none;">
+                                    <input type="text" name="username" value="<%= admin.username %>" required class="px-2 py-1 border rounded text-sm w-32">
+                                    <input type="password" name="password" placeholder="New Pwd (Optional)" class="px-2 py-1 border rounded text-sm w-36">
+                                    <button type="submit" class="text-xs bg-emerald-100 text-emerald-800 px-2 py-1 rounded shadow-sm hover:bg-emerald-200">Save</button>
+                                    <button type="button" @click="editMode = false" class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded shadow-sm hover:bg-slate-200">Cancel</button>
+                                </form>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                <%= new Date(admin.createdAt).toLocaleDateString() %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-3">
+                                <button x-show="!editMode" @click="editMode = true" class="text-primary-600 hover:text-primary-900 focus:outline-none">Edit</button>
+                                <form x-show="!editMode" action="/admin/users/<%= admin.id %>/delete" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this admin account?');">
+                                    <button type="submit" class="text-red-500 hover:text-red-800 focus:outline-none ml-2">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        
+    </main>
+</div>
+
+<%- include('partials/footer') %>

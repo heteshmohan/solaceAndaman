@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<section class="min-h-screen flex items-center justify-center bg-slate-50 py-20">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <!-- Cute Crab Illustration -->
+        <div class="relative mb-12 group" data-aos="zoom-in">
+            <div class="absolute -inset-4 bg-primary-100 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-1000"></div>
+            <img src="/images/404-crab.png" alt="Lost in Paradise" class="relative w-80 h-80 md:w-[500px] md:h-[500px] object-contain mx-auto drop-shadow-2xl">
+        </div>
+
+        <!-- Text Content -->
+        <div data-aos="fade-up">
+            <h1 class="text-6xl md:text-8xl font-display font-black text-slate-900 mb-6 tracking-tighter">
+                404 <span class="text-primary-600">!!</span>
+            </h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-700 mb-4">Even the best explorers get lost sometimes.</h2>
+            <p class="text-lg text-slate-500 max-w-xl mx-auto mb-12">
+                It looks like the page you're looking for has wandered off into a hidden cove. Don't worry, the tide will bring us back to familiar shores.
+            </p>
+
+            <!-- Navigation Links -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="/" class="px-8 py-4 bg-primary-600 text-white rounded-2xl font-bold shadow-xl hover:shadow-primary-500/40 hover:-translate-y-1 transition-all flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Back to Home
+                </a>
+                <a href="/packages" class="px-8 py-4 bg-white text-slate-900 border border-slate-200 rounded-2xl font-bold shadow-sm hover:bg-slate-50 transition-all flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    Explore Packages
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>
